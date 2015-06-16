@@ -3,7 +3,7 @@ PeARS uses a computational linguistics technique called distributional semantics
 # Indexing
 It is possible to index pages by feeding a list of urls to _indexPages.py_. The script retrieves pages using the lynx browser and performs the following operations on the files:
 
-1. part-of-speech tagging using the _textblob_aptagger_ module (written by Matthew Honnibal): this gives each word a 'part-of-speech' (POS), i.e. finds out whether the word is a noun, an adjective, a verb, etc (this is run by _local/runTextBlobTagger.py_);
+1. part-of-speech tagging using the _textblob_aptagger_ module ([written by Matthew Honnibal](https://honnibal.wordpress.com/2013/09/11/a-good-part-of-speechpos-tagger-in-about-200-lines-of-python/)): this gives each word a 'part-of-speech' (POS), i.e. finds out whether the word is a noun, an adjective, a verb, etc (this is run by _local/runTextBlobTagger.py_);
 2. get a DS representation for the document by adding up the vectors for each word occurring on the page -- so the 'meaning' of a document ends up being a list of 300 numbers, as for the single words (_local/runDistSem.py_);
 3. make a positional index for the document (I explain briefly what a positional index is in the course of this blog entry: [http://aurelieherbelot.net/copyright-vs-privacy/](http://aurelieherbelot.net/copyright-vs-privacy/)). It basically tells you which words appear where on the page (_local/mkPositionalIndex.py_);
 4. update the 'signature' of the pear (I use 'pear' to refer to peers in the network :-) ) by summing the DS representations of all new documents and adding them to the existing signature (which is again a list of 300 numbers, contained in the _profile.txt_ file of each pear)
