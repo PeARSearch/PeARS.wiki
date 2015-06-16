@@ -9,10 +9,10 @@ d) update the 'signature' of the pear (I use 'pear' to refer to peers in the net
 e) make a word cloud of the most important words in each document, to be displayed in search results (we are not doing snippets at the moment: see why in the blog entry mentioned before ([http://aurelieherbelot.net/copyright-vs-privacy/](http://aurelieherbelot.net/copyright-vs-privacy/)): local/mkWordClouds.py.
 
 Four of the files produced have to be shared on some website to constitute a pear:
-doc.dists.txt  = the DS representations of the documents indexed by that pear
-profile.txt = the pear's profile
-urls.dict.txt = a dictionary mapping file identifiers to urls
-wordclouds.txt = the produced wordclouds for each indexed document
+* doc.dists.txt  = the DS representations of the documents indexed by that pear
+* profile.txt = the pear's profile
+* urls.dict.txt = a dictionary mapping file identifiers to urls
+* wordclouds.txt = the produced wordclouds for each indexed document
 
 You can look at these files in e.g. web/demo1pear/.
 
