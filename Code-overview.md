@@ -2,11 +2,11 @@ PeARS uses a computational linguistics technique called distributional semantics
 
 # Indexing
 It is possible to index pages by feeding a list of urls to indexPages.py. The script retrieves pages using the lynx browser and performs the following operations on the files:
-a) part-of-speech tagging using the textblob_aptagger module (written by Matthew Honnibal): this gives each word a 'part-of-speech' (POS), i.e. finds out whether the word is a noun, an adjective, a verb, etc (this is run by local/runTextBlobTagger.py);
-b) get a DS representation for the document by adding up the vectors for each word occurring on the page -- so the 'meaning' of a document ends up being a list of 300 numbers, as for the single words (local/runDistSem.py);
-c) make a positional index for the document (I explain briefly what a positional index is in the course of this blog entry: [http://aurelieherbelot.net/copyright-vs-privacy/](http://aurelieherbelot.net/copyright-vs-privacy/)). It basically tells you which words appear where on the page (local/mkPositionalIndex.py);
-d) update the 'signature' of the pear (I use 'pear' to refer to peers in the network :-) ) by summing the DS representations of all new documents and adding them to the existing signature (which is again a list of 300 numbers, contained in the profile.txt file of each pear)
-e) make a word cloud of the most important words in each document, to be displayed in search results (we are not doing snippets at the moment: see why in the blog entry mentioned before ([http://aurelieherbelot.net/copyright-vs-privacy/](http://aurelieherbelot.net/copyright-vs-privacy/)): local/mkWordClouds.py.
+1. part-of-speech tagging using the textblob_aptagger module (written by Matthew Honnibal): this gives each word a 'part-of-speech' (POS), i.e. finds out whether the word is a noun, an adjective, a verb, etc (this is run by local/runTextBlobTagger.py);
+2. get a DS representation for the document by adding up the vectors for each word occurring on the page -- so the 'meaning' of a document ends up being a list of 300 numbers, as for the single words (local/runDistSem.py);
+3. make a positional index for the document (I explain briefly what a positional index is in the course of this blog entry: [http://aurelieherbelot.net/copyright-vs-privacy/](http://aurelieherbelot.net/copyright-vs-privacy/)). It basically tells you which words appear where on the page (local/mkPositionalIndex.py);
+4. update the 'signature' of the pear (I use 'pear' to refer to peers in the network :-) ) by summing the DS representations of all new documents and adding them to the existing signature (which is again a list of 300 numbers, contained in the profile.txt file of each pear)
+5. make a word cloud of the most important words in each document, to be displayed in search results (we are not doing snippets at the moment: see why in the blog entry mentioned before ([http://aurelieherbelot.net/copyright-vs-privacy/](http://aurelieherbelot.net/copyright-vs-privacy/)): local/mkWordClouds.py.
 
 Four of the files produced have to be shared on some website to constitute a pear:
 * doc.dists.txt  = the DS representations of the documents indexed by that pear
