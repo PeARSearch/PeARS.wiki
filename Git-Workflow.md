@@ -4,7 +4,10 @@
 * Fork the repo into your Account
 * Clone your repo into your local machine 
 * Add upstream remote by using
-` git remote add upstream git@github.com:minimalparts/PeARS.git `
+* ` git remote add upstream git@github.com:minimalparts/PeARS.git `
+* fetch the development branch from the upstream : `git fetch upstream`   
+* and create a local one based on it: `git checkout -b development upstream/development`   
+
 
 ## Branches 
 * We will have two main branches, namely `master` and `development`
