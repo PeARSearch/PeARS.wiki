@@ -1,3 +1,5 @@
+## This page is outdated
+
 PeARS uses a computational linguistics technique called distributional semantics (DS) -- there is a lightweight intro to the topic here: [http://aurelieherbelot.net/research/distributional-semantics-intro/](http://aurelieherbelot.net/research/distributional-semantics-intro/). DS analyses large bodies of text to learn conceptual representations in terms of points in a vector space. In the case of PeARS, we have a 300-dimension vector space, so basically each concept (e.g. 'cat', 'dog', 'red', 'contribute') is represented by 300 numbers which express its 'meaning'. The vectors PeARS knows about are in the _wikiwoods.dm_ file (10,000 of them). Those were pre-computed from Wikipedia.
 
 # Indexing
