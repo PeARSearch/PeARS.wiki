@@ -1,6 +1,20 @@
 ## This page is outdated
 
-PeARS uses a computational linguistics technique called distributional semantics (DS) -- there is a lightweight intro to the topic here: [http://aurelieherbelot.net/research/distributional-semantics-intro/](http://aurelieherbelot.net/research/distributional-semantics-intro/). DS analyses large bodies of text to learn conceptual representations in terms of points in a vector space. In the case of PeARS, we have a 300-dimension vector space, so basically each concept (e.g. 'cat', 'dog', 'red', 'contribute') is represented by 300 numbers which express its 'meaning'. The vectors PeARS knows about are in the _wikiwoods.dm_ file (10,000 of them). Those were pre-computed from Wikipedia.
+PeARS uses a computational linguistics technique called distributional semantics (DS) -- there is a lightweight intro to the topic here: [http://aurelieherbelot.net/research/distributional-semantics-intro/](http://aurelieherbelot.net/research/distributional-semantics-intro/). DS analyses large bodies of text to learn conceptual representations in terms of points in a vector space. In the case of PeARS, we have a 400-dimension vector space, so basically each concept (e.g. 'cat', 'dog', 'red', 'contribute') is represented by 400 numbers which express its 'meaning'. The vectors PeARS knows about are in the _open_vectors.db_ database.
+
+
+
+# Querying
+
+PeARS comes with three demo users installed locally in the demo/ directory. So when you first try searching, the system will go through those demo pears.
+
+The code necessary for querying is included in the app/ folder.
+
+_views.py_ is responsible for displaying the search page at localhost:5000. We have a two-step process for search. Step 1 decides which pears on the network might be useful to answer the query (so that we don't have to query thousands of nodes). Step 2 retrieves some relevant files from the pears identified in Step 1 to get out URLs of actual web pages which might answer the query:
+
+Step 1: the query is converted into a DS representation by (roughly speaking) adding up the vectors of the words it contains: this is performed by the _mkQueryDist()_ function in _utils.py_. If I search for 'python programming', it adds up the vectors for 'python' and 'programming' (adding some entropy), ending up with 400 numbers that represent that query. This representation is compared with the signatures of all pears in the _shared_pears_ids.txt_ file, using the cosine similarity measure: this step is performed by _findBestPears.py_. The 'best' pears are recorded.
+
+Step 2: The best pears are then accessed, i.e. their _doc.dists.txt_ files are retrieved, and the query is again compared to the DS representations of each document on the pear (by _web/scorePages.py_). The best documents are then displayed on the results page, together with their word clouds (as read from the file _wordsclouds.txt_). On the right-hand side of the results page, there is a box supposed to contain the 'profile picture' of each pear, which we can hover over to get a little greetings message. The idea is that people might want to personalise their pear – this is not very important for the moment.
 
 # Indexing
 It is possible to index pages by feeding a list of urls to _indexPages.py_. The script retrieves pages using the lynx browser and performs the following operations on the files:
@@ -20,12 +34,3 @@ Four of the files produced have to be shared on some website to constitute a pea
 You can look at these files in e.g. _web/demo1pear/_.
 
 At query time, we will need to know which pears are on the network, but also their signatures. This is contained in the file _shared_pears_ids.txt_. This file has to be shared by all pears on the network, and updated regularly.
-
-
-# Querying
-_mkQueryPage.py_ is responsible for displaying the search page at localhost:8080. We have a two-step process for search. Step 1 decides which pears on the network might be useful to answer the query (so that we don't have to query thousands of nodes). Step 2 retrieves some relevant files from the pears identified in Step 1 to get out URLs of actual web pages which might answer the query:
-
-Step 1: the query is converted into a DS representation by adding up the vectors of the words it contains. If I search for 'python programming', it adds up the vectors for 'python' and 'programming', ending up with 300 numbers that represent that query. This representation is compared with the signatures of all pears in the _shared_pears_ids.txt_ file, using the cosine distance measure (by _web/findBestPears.py_). The 'best' pears are recorded.
-
-Step 2: The best pears are then accessed, i.e. their _doc.dists.txt_ files are retrieved, and the query is again compared to the DS representations of each document on the pear (by _web/scorePages.py_). The best documents are then displayed on the results page, together with their word clouds (as read from the file _wordsclouds.txt_). On the right-hand side of the results page, there is a box supposed to contain the 'profile picture' of each pear, which we can hover over to get a little greetings message. The idea is that people might want to personalise their pear – this is not very important for the moment.
-
