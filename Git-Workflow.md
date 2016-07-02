@@ -1,5 +1,3 @@
-> Important: This is a draft document. use this workflow only after finalizing it. 
-
 ## Initial Setup 
 * Fork the repo into your Account
 * Clone your repo into your local machine 
