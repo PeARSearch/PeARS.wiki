@@ -1,4 +1,5 @@
 **How to use PeARS**
++ [Installation](https://github.com/PeARSearch/PeARS/wiki/Installation)
 + [Indexing](https://github.com/PeARSearch/PeARS/wiki/Indexing-with-PeARS)
 
 **Code Walkthrough**
